@@ -1,0 +1,24 @@
+# Secrets
+.env
+*.key
+*.pem
+.spotify_cache*
+
+# Caches (auto-generated at runtime)
+feature_cache*.json
+embedding_cache*.json
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+
+# Logs / output
+logs/
+*.log
+output/

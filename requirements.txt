@@ -1,0 +1,10 @@
+spotipy>=2.24.0
+requests>=2.32.0
+numpy>=1.26.0
+python-dotenv>=1.0.0
+
+# Local embedding backend (default — downloads ~90 MB model on first run):
+sentence-transformers>=3.0.0
+
+# OpenAI embedding backend (optional — set EMBEDDING_BACKEND="openai"):
+# openai>=1.0.0
