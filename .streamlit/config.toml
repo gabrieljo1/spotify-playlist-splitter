@@ -1,0 +1,29 @@
+# Local-only settings for the GUI. Streamlit reads this when you run
+# `streamlit run src/app.py` from the project root.
+
+[server]
+# Listen on the loopback address only, so nobody else on the network can reach the app.
+address = "127.0.0.1"
+port = 8501
+# Keep Streamlit's cross-site protections on (these are the defaults; stated so they stay on).
+enableXsrfProtection = true
+enableCORS = true
+# The app has no file uploads.
+maxUploadSize = 1
+
+[browser]
+serverAddress = "127.0.0.1"
+# Don't send usage statistics to Streamlit.
+gatherUsageStats = false
+
+[client]
+# Uncaught errors show a generic message in the page; details go to the terminal only.
+showErrorDetails = "none"
+toolbarMode = "viewer"
+
+[runner]
+magicEnabled = false
+
+[theme]
+# Dark teal: white button text on it passes WCAG AA contrast (about 5.5:1).
+primaryColor = "#0F766E"
