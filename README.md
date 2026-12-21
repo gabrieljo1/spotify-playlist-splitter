@@ -28,7 +28,7 @@ flowchart TD
 
 **Why adaptive threshold?** A fixed cosine cutoff transfers badly across embedding models and theme widths — a narrow theme like "ethereal post-rock" has a tighter similarity distribution than "workout bangers". Using `mean + k·std` of that theme's own distribution keeps the shortlist size stable regardless.
 
-**Why two stages?** Sending every track to the LLM directly would cost 1,000 API calls per theme. The embedding pre-filter cuts this to ~15–40 candidates per theme (configurable via `MIN_CANDIDATES_PER_THEME` and `SIGMA_MULTIPLIER`), reducing LLM calls by ~95% on a 500-track playlist.
+**Why two stages?** Asking the LLM about every track would mean checking the whole playlist for every theme. The embedding pre-filter keeps only the tracks that score above mean + `SIGMA_MULTIPLIER` × std for that theme (at least `MIN_CANDIDATES_PER_THEME`, default 15), and only that shortlist goes to Groq, 25 tracks per call. That needs far fewer LLM calls; the saving depends on the playlist and hasn't been measured yet.
 
 ## Tech stack
 
