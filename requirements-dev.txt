@@ -1,0 +1,9 @@
+# Everything the tests and CI need. Leaves out sentence-transformers (and torch):
+# the tests never load a real embedding model.
+spotipy>=2.26.0
+requests>=2.32.0
+numpy>=1.26.0
+python-dotenv>=1.0.0
+streamlit>=1.68.0
+pytest>=8.0
+ruff>=0.15

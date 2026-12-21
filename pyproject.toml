@@ -1,0 +1,18 @@
+[project]
+name = "spotify-playlist-splitter"
+version = "0.2.0"
+description = "Split a big Spotify playlist into themed playlists with embeddings and an LLM check."
+requires-python = ">=3.12"
+license = { text = "MIT" }
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

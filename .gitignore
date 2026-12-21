@@ -1,12 +1,22 @@
 # Secrets
 .env
+.env.*
+!.env.example
 *.key
 *.pem
 .spotify_cache*
+.cache*
 
 # Caches (auto-generated at runtime)
 feature_cache*.json
 embedding_cache*.json
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Local data
+*.sqlite*
+*.db
 
 # Python
 venv/
@@ -22,3 +32,7 @@ build/
 logs/
 *.log
 output/
+
+# Local tool settings
+.claude/settings.local.json
+CLAUDE.local.md
