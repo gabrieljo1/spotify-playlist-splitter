@@ -170,7 +170,7 @@ if ready_for_source:
                     tracks = demo.demo_tracks()
                     embedder = demo.HashEmbedder()
                     embeds = core.get_track_embeddings(tracks, embedder, None, reporter)
-                    label = demo.DEMO_PLAYLIST_NAME
+                    label = "the demo library"
                 else:
                     tracks = core.fetch_playlist_tracks(ss.sp, playlist_id, reporter)
                     sources = core.FeatureSources(settings.freqblog_api_key, settings.lastfm_api_key, reporter)
@@ -190,7 +190,7 @@ if ready_for_source:
     if "tracks" in ss:
         real = [t for t in ss.tracks if not t.is_local]
         hours = sum(t.duration_ms for t in real) / 3_600_000
-        st.write(f"{len(real)} tracks loaded from {ss.source_label} ({hours:.1f} hours).")
+        st.write(f"Loaded {len(real)} tracks from {ss.source_label}, {hours:.1f} hours in total.")
 
 
 def current_embedder():
@@ -237,7 +237,7 @@ if "tracks" in ss:
             "Minimum candidates per theme",
             1,
             50,
-            min(settings.min_candidates_per_theme, 50),
+            5 if is_demo else min(settings.min_candidates_per_theme, 50),  # demo library is only 24 tracks
             help="A floor, so a narrow or unusual theme still gets checked.",
         )
 

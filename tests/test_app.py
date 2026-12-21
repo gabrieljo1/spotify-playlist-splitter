@@ -31,7 +31,7 @@ def test_starts_in_demo_mode_without_keys(at):
 
 def test_full_demo_flow_creates_once_and_only_after_confirming(at):
     _button(at, "Load tracks").click().run()
-    assert any("24 tracks loaded" in m.value for m in at.markdown)
+    assert any("Loaded 24 tracks" in m.value for m in at.markdown)
 
     _button(at, "Find candidates").click().run()
     _button(at, "Run the LLM check").click().run()
