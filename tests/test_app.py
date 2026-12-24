@@ -25,18 +25,18 @@ def _button(at, label):
 
 def test_starts_in_demo_mode_without_keys(at):
     assert not at.exception
-    assert at.radio(key="mode").value.startswith("Demo")
-    assert any("invented tracks" in i.value for i in at.info)
+    assert at.segmented_control(key="mode").value == "Demo data"
+    assert any("invented tracks" in h.proto.body for h in at.html)
 
 
 def test_full_demo_flow_creates_once_and_only_after_confirming(at):
     _button(at, "Load tracks").click().run()
-    assert any("Loaded 24 tracks" in m.value for m in at.markdown)
+    assert any("Loaded 24 tracks" in c.value for c in at.caption)
 
     _button(at, "Find candidates").click().run()
     _button(at, "Run the LLM check").click().run()
     assert not at.exception
-    assert len(at.expander) >= 3
+    assert len(at.tabs) == 3
 
     create = _button(at, "Create")
     assert create.disabled  # not before the confirm box is ticked
@@ -50,7 +50,7 @@ def test_full_demo_flow_creates_once_and_only_after_confirming(at):
 
 
 def test_real_mode_without_keys_explains_what_is_missing(at):
-    at.radio(key="mode").set_value("My Spotify").run()
+    at.segmented_control(key="mode").set_value("My Spotify").run()
     assert not at.exception
     assert any("SPOTIFY_CLIENT_ID" in w.value for w in at.warning)
     assert not [b for b in at.button if b.label == "Connect Spotify"]
@@ -61,7 +61,7 @@ def test_key_values_never_appear_on_the_page(monkeypatch):
     monkeypatch.setenv("GROQ_API_KEY", "gsk_shouldnotshowonthepage1234567")
     app = AppTest.from_file(APP, default_timeout=30)
     app.run()
-    app.radio(key="mode").set_value("My Spotify").run()
+    app.segmented_control(key="mode").set_value("My Spotify").run()
     page = repr(app._tree)
     assert "client-id-should-not-show" not in page
     assert "gsk_shouldnotshow" not in page
