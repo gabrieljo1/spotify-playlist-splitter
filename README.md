@@ -1,5 +1,7 @@
 # Spotify Playlist Splitter
 
+[![CI](https://github.com/gabrieljo1/spotify-playlist-splitter/actions/workflows/ci.yml/badge.svg)](https://github.com/gabrieljo1/spotify-playlist-splitter/actions/workflows/ci.yml)
+
 Describe a few themes in plain English ("late-night drive, melancholy synth") and split one big Spotify playlist into themed private playlists. A sentence-embedding search shortlists tracks for each theme, then an LLM confirms each one. It comes with a local GUI and a CLI.
 
 ## Demo
