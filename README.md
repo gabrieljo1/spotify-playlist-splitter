@@ -41,7 +41,7 @@ flowchart TD
 
 **Why two stages?** Asking the LLM about every track would mean checking the whole playlist for every theme. Only the shortlist goes to Groq, 25 tracks per request. The GUI shows how many requests the check will make before you run it. The saving depends on the playlist and hasn't been measured on a real run yet.
 
-**The GUI** (`src/app.py`, Streamlit) runs the same core as the CLI in four steps: connect, choose a playlist, describe themes, then review and create. It stays local and asks before writing anything:
+**The GUI** (`src/app.py`, Streamlit) runs the same core as the CLI in four steps: source, themes, check, then review and create. The look is deliberately plain: white and grey, self-hosted IBM Plex, one accent colour and no decoration (see [docs/design.md](docs/design.md)). It stays local and asks before writing anything:
 
 - It listens on `127.0.0.1` only, with Streamlit's usage statistics off (`.streamlit/config.toml`).
 - Spotify login uses **Authorization Code with PKCE**, so only the client ID is needed and no client secret sits on disk. The token cache is a git-ignored file in the project folder.
@@ -60,7 +60,7 @@ flowchart TD
 
 | Layer | Tool |
 |---|---|
-| GUI | Streamlit (local only) |
+| GUI | Streamlit (local only), IBM Plex Sans and Mono (self-hosted) |
 | Spotify auth and playlists | `spotipy` (PKCE flow) plus direct calls to the current playlist endpoints |
 | Audio features (energy, valence) | ReccoBeats → FreqBlog → Last.fm tag mapping |
 | Embeddings | `sentence-transformers` `all-MiniLM-L6-v2` (local, default) or OpenAI `text-embedding-3-small` (optional, paid) |
@@ -138,4 +138,4 @@ Features and embeddings are cached in `feature_cache.json` and `embedding_cache.
 
 ## Licence
 
-MIT, see [LICENSE](LICENSE). Built with help from Claude Code.
+MIT, see [LICENSE](LICENSE). The bundled IBM Plex fonts (`src/static/fonts`) are © IBM Corp. and are under the SIL Open Font License 1.1; the licence texts sit next to the font files. Built with help from Claude Code.
