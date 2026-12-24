@@ -19,7 +19,7 @@ jobs:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: requirements-dev.txt
-      - name: Install (no torch: tests never load a real embedding model)
+      - name: Install dev requirements (no torch, tests never load a real model)
         run: pip install -r requirements-dev.txt
       - name: Lint
         run: |
